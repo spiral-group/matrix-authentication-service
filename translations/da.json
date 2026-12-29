@@ -245,5 +245,25 @@
       "description": "Indtast den 6-cifrede kode, der blev sendt til: <em>%(email)s</em>",
       "headline": "Bekræft din e-mail"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Næsten færdig",
+      "title": "Fortsæt som %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) får adgang til din konto.",
+      "another_account": "En anden konto"
+    },
+    "account_deleted": {
+      "heading": "Denne konto er slettet",
+      "description": "Fortsæt for at logge ind eller oprette en ny konto. Hvis du ikke selv har slettet denne konto, så skriv til support@spiral.md inden for 7 dage efter lukningen: senere kan den ikke gendannes.",
+      "continue": "Fortsæt"
+    },
+    "account_locked": {
+      "description": "Denne konto er blevet låst. Hvis du er uenig, så skriv til support@spiral.md."
+    },
+    "error": {
+      "try_again": "Prøv igen om et minut.",
+      "details": "Detaljer"
+    }
   }
 }

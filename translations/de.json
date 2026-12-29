@@ -279,5 +279,25 @@
       "description": "Gib den 6-stelligen Code ein, der an <em>%(email)s</em> gesendet wurde",
       "headline": "Bestätige deine E-Mail"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Fast geschafft",
+      "title": "Weiter als %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) erhält Zugriff auf dein Konto.",
+      "another_account": "Anderes Konto"
+    },
+    "account_deleted": {
+      "heading": "Dieses Konto wurde gelöscht",
+      "description": "Fahre fort, um dich anzumelden oder ein neues Konto zu erstellen. Wenn du dieses Konto nicht selbst gelöscht hast, schreibe innerhalb von 7 Tagen nach der Schließung an support@spiral.md: Später lässt es sich nicht wiederherstellen.",
+      "continue": "Weiter"
+    },
+    "account_locked": {
+      "description": "Dieses Konto wurde gesperrt. Wenn du nicht einverstanden bist, schreibe an support@spiral.md."
+    },
+    "error": {
+      "try_again": "Versuche es in einer Minute noch einmal.",
+      "details": "Details"
+    }
   }
 }

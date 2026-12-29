@@ -279,5 +279,25 @@
       "description": "Veuillez saisir le code à 6 chiffres envoyé à : <em>%(email)s</em>",
       "headline": "Vérifiez votre adresse e-mail"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Presque fini",
+      "title": "Continuer en tant que %(name)s ?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) aura accès à votre compte.",
+      "another_account": "Un autre compte"
+    },
+    "account_deleted": {
+      "heading": "Ce compte a été supprimé",
+      "description": "Continuez pour vous connecter ou créer un nouveau compte. Si vous n'avez pas supprimé ce compte vous-même, écrivez à support@spiral.md dans les 7 jours suivant sa fermeture : ensuite, il ne pourra plus être rétabli.",
+      "continue": "Continuer"
+    },
+    "account_locked": {
+      "description": "Ce compte a été bloqué. Si vous n'êtes pas d'accord, écrivez à support@spiral.md."
+    },
+    "error": {
+      "try_again": "Réessayez dans une minute.",
+      "details": "Détails"
+    }
   }
 }

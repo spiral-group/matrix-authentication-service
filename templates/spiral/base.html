@@ -1,0 +1,54 @@
+{#
+Copyright 2026 the Spiral authors.
+Copyright 2024, 2025 New Vector Ltd.
+Copyright 2021-2024 The Matrix.org Foundation C.I.C.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+The layout of the MAS pages people see from the Spiral app (decision 378):
+consent, the device link and its confirmation, the account state pages and
+the errors. They take identity-login's look (decision 365, board
+docs/DESIGNS/0083-sign-in/board.png): the logo and name at the top, a white
+or black canvas, large left-aligned headings, grey panels and pill buttons.
+
+The stock `base.html` stays for every page we leave alone (the login
+chooser, registration, recovery), so those keep MAS's own CSS and scripts.
+This base loads none of them: the Spiral pages carry their own small
+stylesheet (spiral/style.html) and no script; a page may add to the head
+through `{% block head %}` (only the «account deleted» page does).
+
+It sets up the same globals as the stock base (the translator and the
+component imports), so a page moves between the two by its `extends` line.
+-#}
+
+{% set _ = translator(lang) %}
+
+{% import "components/button.html" as button %}
+{% import "components/field.html" as field %}
+{% import "components/back_to_client.html" as back_to_client %}
+{% import "components/logout.html" as logout %}
+{% import "components/errors.html" as errors %}
+{% import "components/icon.html" as icon %}
+{% import "components/scope.html" as scope %}
+
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}Spiral{% endblock title %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="no-referrer">
+    {% include "spiral/style.html" %}
+    {% block head %}{% endblock head %}
+  </head>
+  <body>
+    <main class="card">
+      {% include "spiral/brand.html" %}
+      {% block content %}{% endblock content %}
+      {% include "components/footer.html" %}
+    </main>
+  </body>
+</html>

@@ -1,31 +1,35 @@
 {#
+Copyright 2026 the Spiral authors.
 Copyright 2025, 2026 Element Creations Ltd.
 Copyright 2025 New Vector Ltd.
 
 SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 Please see LICENSE files in the repository root for full details.
+
+Spiral (decision 378): the stock page in the app's look, with the same
+heading and sign-out form. The sentence is ours (operator, 2026-12-23): how
+to disagree, and not the account's Matrix ID, which MAS's own names: the
+browser keeps the session's cookie, so the next person on a shared device
+would read it.
 -#}
 
-{% extends "base.html" %}
+{% extends "spiral/base.html" %}
+{% import "spiral/support.html" as support %}
 
 {% block title -%}
   {{ _("app.page_title", page=_("mas.account.locked.heading"), service=branding.service_name) }}
 {%- endblock title %}
 
 {% block content %}
-  <main class="flex flex-col gap-6">
-    <header class="page-heading">
-      <div class="icon invalid">
-        {{ icon.block() }}
-      </div>
+  <header class="heading">
+    <div class="state-icon invalid" aria-hidden="true">{{ icon.block() }}</div>
+    <h1>{{ _("mas.account.locked.heading") }}</h1>
+    <p>{{ support.linked(_("spiral.account_locked.description")) }}</p>
+  </header>
 
-      <div class="header">
-        <h1 class="title">{{ _("mas.account.locked.heading") }}</h1>
-        {% set mxid = "@" + user.username + ":" + branding.server_name %}
-        <p class="text">{{ _("mas.account.locked.description", mxid=mxid) }}</p>
-      </div>
-
-      {{ logout.button(text=_("action.sign_in"), csrf_token=csrf_token, post_logout_action=post_logout_action|default({})) }}
-    </header>
-  </main>
+  <div class="actions">
+    {% call logout.button(csrf_token=csrf_token, post_logout_action=post_logout_action|default({})) %}
+      <button type="submit" class="cpd-button" data-kind="primary" data-size="lg">{{ _("action.sign_in") }}</button>
+    {% endcall %}
+  </div>
 {% endblock %}

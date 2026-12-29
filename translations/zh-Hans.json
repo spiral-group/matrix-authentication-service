@@ -279,5 +279,25 @@
       "description": "输入发送至以下邮箱的6位数代码：<em>%(email)s</em>",
       "headline": "验证邮件地址"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "快好了",
+      "title": "以 %(name)s 继续？",
+      "body": "<span>%(client_name)s</span>（<span>%(client_uri)s</span>）将获得访问你账户的权限。",
+      "another_account": "其他账户"
+    },
+    "account_deleted": {
+      "heading": "此账户已删除",
+      "description": "继续即可登录或创建新账户。如果不是你自己删除的，请在账户关闭后 7 天内写信至 support@spiral.md：之后将无法恢复。",
+      "continue": "继续"
+    },
+    "account_locked": {
+      "description": "此账户已被锁定。如果你不同意，请写信至 support@spiral.md。"
+    },
+    "error": {
+      "try_again": "请一分钟后重试。",
+      "details": "详细信息"
+    }
   }
 }

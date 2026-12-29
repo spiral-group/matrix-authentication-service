@@ -286,5 +286,25 @@
       "description": "Sisesta 6-kohaline kood, mis saadeti e-posti aadressile: <em>%(email)s</em>",
       "headline": "Kinnita oma e-posti aadressi õigsust"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Peaaegu valmis",
+      "title": "Kas jätkata kui %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) saab juurdepääsu sinu kontole.",
+      "another_account": "Muu konto"
+    },
+    "account_deleted": {
+      "heading": "See konto on kustutatud",
+      "description": "Jätka, et sisse logida või uus konto luua. Kui sa ise seda kontot ei kustutanud, kirjuta aadressile support@spiral.md 7 päeva jooksul pärast konto sulgemist: hiljem ei saa seda taastada.",
+      "continue": "Jätka"
+    },
+    "account_locked": {
+      "description": "See konto on lukustatud. Kui sa ei ole sellega nõus, kirjuta aadressile support@spiral.md."
+    },
+    "error": {
+      "try_again": "Proovi minuti pärast uuesti.",
+      "details": "Üksikasjad"
+    }
   }
 }

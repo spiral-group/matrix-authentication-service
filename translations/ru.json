@@ -10,7 +10,8 @@
     "start_over": "Начать сначала"
   },
   "app": {
-    "technical_description": "OpenID Connect документ обнаружения: <a class=\"cpd-link\" data-kind=\"primary\" href=\"%(discovery_url)s\"> %(discovery_url)s </a>"
+    "technical_description": "OpenID Connect документ обнаружения: <a class=\"cpd-link\" data-kind=\"primary\" href=\"%(discovery_url)s\"> %(discovery_url)s </a>",
+    "page_title": "%(page)s • %(service)s"
   },
   "branding": {
     "privacy_policy": {
@@ -69,11 +70,13 @@
     "device_card": {
       "access_requested": "Запрашивает доступ",
       "generic_device": "Устройство",
-      "ip_address": "IP-адрес"
+      "ip_address": "IP-адрес",
+      "security_code": "Код безопасности"
     },
     "device_code_link": {
-      "description": "Связать устройство",
-      "headline": "Введите код, показанный на вашем устройстве."
+      "description": "Введите код безопасности, показанный на другом устройстве",
+      "headline": "Привяжите новое устройство к своей учётной записи",
+      "verification_code": "Код подтверждения"
     },
     "device_consent": {
       "denied": {
@@ -83,6 +86,14 @@
       "granted": {
         "description": "Вы предоставили доступ для %(client_name)s. Вы можете закрыть это окно.",
         "heading": "Доступ предоставлен"
+      },
+      "confirm_device": "Да, я подтверждаю, что это моё устройство, и хочу войти на нём.",
+      "description": "<strong>Другое устройство</strong> хочет связать %(client_name)s с вашей учётной записью на <span>%(server_name)s</span>. Убедитесь, что вы узнаёте это устройство.",
+      "grant_access": "Предоставить доступ",
+      "title": "Дать доступ к вашей учётной записи?",
+      "warning": {
+        "description": "Вы уверены, что это ваше устройство? Администраторы и служба поддержки никогда не попросят вас это подтвердить.",
+        "title": "Вы собираетесь дать удалённому устройству доступ к своей учётной записи"
       }
     },
     "device_display_name": {
@@ -158,10 +169,29 @@
     },
     "not_you": "Не %(username)s?",
     "or_separator": "Или",
+    "page_titles": {
+      "account_already_linked": "Аккаунт уже привязан",
+      "allow_access": "Разрешить доступ",
+      "link_device": "Привязать устройство",
+      "verify_identity": "Подтвердите свою личность"
+    },
     "policy_violation": {
       "description": "Это может быть связано с клиентом, который является автором запроса, текущим вошедшим пользователем или самим запросом.",
       "heading": "Запрос на авторизацию был отклонен в соответствии с политикой, применяемой этим сервисом",
-      "logged_as": "Вошёл как <span class=\"font-semibold\"> %(username)s </span>"
+      "logged_as": "Вы вошли как <span class=\"font-semibold\">%(username)s</span>",
+      "too_many_sessions": {
+        "description": "Ваша учётная запись уже используется на максимальном числе устройств. Чтобы продолжить, <span class=\"font-semibold\">удалите %(num_devices_to_remove)s из своих устройств</span> и войдите снова.",
+        "heading": "Достигнут предел устройств",
+        "manage_devices": "Управление устройствами"
+      },
+      "admin_scope_not_allowed": {
+        "heading": "Нужны права администратора",
+        "description": "Этому приложению нужны права администратора. Войдите в учётную запись администратора, чтобы продолжить."
+      },
+      "client_not_allowed": {
+        "heading": "Приложение не допущено",
+        "description": "Этому приложению нельзя входить в этот сервис."
+      }
     },
     "recovery": {
       "consumed": {
@@ -199,7 +229,8 @@
       "create_account": {
         "heading": "Создать учётную запись"
       },
-      "terms_of_service": "Я соглашаюсь с <a href=\"%s\" data-kind=\"primary\" class=\"cpd-link\">Правилами и положениями</a>"
+      "terms_of_service": "Я соглашаюсь с <a href=\"%s\" data-kind=\"primary\" class=\"cpd-link\">Правилами и положениями</a>",
+      "javascript_required": "Чтобы создать учётную запись, нужен JavaScript. Включите JavaScript в браузере и перезагрузите эту страницу."
     },
     "registration_token": {
       "description": "Введите токен регистрации, предоставленный администратором сервера.",
@@ -253,6 +284,30 @@
       "6_digit_code": "шестизначный код",
       "description": "Введите 6-значный код, отправленный на: <em>%(email)s</em>",
       "headline": "Подтвердите электронную почту"
+    },
+    "loading_failed": "При загрузке страницы что-то пошло не так. Попробуйте перезагрузить её."
+  },
+  "spiral": {
+    "device_link": {
+      "invalid_code": "Код не совпадает. Проверьте код на другом устройстве и попробуйте ещё раз."
+    },
+    "consent": {
+      "bubble": "Почти готово",
+      "title": "Продолжить как %(name)s?",
+      "body": "Приложение <span>%(client_name)s</span> (<span>%(client_uri)s</span>) получит доступ к вашему аккаунту.",
+      "another_account": "Другой аккаунт"
+    },
+    "account_deleted": {
+      "heading": "Этот аккаунт удалён",
+      "description": "Продолжите, чтобы войти или создать новый аккаунт. Если вы не удаляли его сами, напишите на support@spiral.md в течение 7 дней с закрытия: позже его не вернуть.",
+      "continue": "Продолжить"
+    },
+    "account_locked": {
+      "description": "Этот аккаунт заблокирован. Если вы не согласны, напишите на support@spiral.md."
+    },
+    "error": {
+      "try_again": "Попробуйте ещё раз через минуту.",
+      "details": "Подробности"
     }
   }
 }

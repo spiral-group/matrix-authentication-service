@@ -279,5 +279,25 @@
       "description": "Adja meg az ide küldött 6 számjegyű kódot: <em>%(email)s</em>",
       "headline": "E-mail-cím ellenőrzése"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Mindjárt kész",
+      "title": "Folytatod mint %(name)s?",
+      "body": "A(z) <span>%(client_name)s</span> (<span>%(client_uri)s</span>) hozzáférést kap a fiókodhoz.",
+      "another_account": "Másik fiók"
+    },
+    "account_deleted": {
+      "heading": "Ez a fiók törölve lett",
+      "description": "Folytassa a bejelentkezéshez vagy egy új fiók létrehozásához. Ha ezt a fiókot nem Ön törölte, írjon a support@spiral.md címre a lezárásától számított 7 napon belül: később már nem állítható vissza.",
+      "continue": "Folytatás"
+    },
+    "account_locked": {
+      "description": "Ez a fiók zárolva lett. Ha nem ért egyet, írjon a support@spiral.md címre."
+    },
+    "error": {
+      "try_again": "Próbálja újra egy perc múlva.",
+      "details": "Részletek"
+    }
   }
 }

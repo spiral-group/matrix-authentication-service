@@ -1,3 +1,15 @@
+<!-- Modified by the Spiral authors, 2026: what this fork is and where to ask. -->
+
+# Spiral's fork
+
+These are the sign-in pages of [Spiral](https://spiral.md), a messenger for iPhone and Android: a fork of Element's [Matrix Authentication Service](https://github.com/element-hq/matrix-authentication-service) (MAS) under AGPL-3.0-only. Spiral changes only the page templates and translations, in `templates/` and `translations/`. The service itself is unchanged: Spiral runs Element's official image with these two folders mounted. The pages are published because people reach them over the network (AGPL-3.0, section 13).
+
+Each branch `spiral/v<version>` sits on MAS's release of that number. `SOURCES.md` of [Spiral for iPhone](https://github.com/spiral-group/ios/blob/spiral/main/SOURCES.md#the-server) names the tag the server runs.
+
+NOTICE lists what was changed. Questions, source requests and security reports: support@spiral.md. Please don't take problems of this fork to Element.
+
+The upstream text follows.
+
 # Matrix Authentication Service
 
 MAS (Matrix Authentication Service) is a user management and authentication service for [Matrix](https://matrix.org/) homeservers, written and maintained by [Element](https://element.io/). You can directly run and manage the source code in this repository, available under an AGPL license (or alternatively under a commercial license from Element). Support is not provided by Element unless you have a subscription.

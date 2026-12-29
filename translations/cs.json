@@ -269,5 +269,25 @@
       "description": "Zadejte šestimístný kód zaslaný na: <em>%(email)s</em>",
       "headline": "Ověřte svůj e-mail"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Skoro hotovo",
+      "title": "Pokračovat jako %(name)s?",
+      "body": "Aplikace <span>%(client_name)s</span> (<span>%(client_uri)s</span>) získá přístup k vašemu účtu.",
+      "another_account": "Jiný účet"
+    },
+    "account_deleted": {
+      "heading": "Tento účet byl smazán",
+      "description": "Pokračujte a přihlaste se, nebo si vytvořte nový účet. Pokud jste tento účet nesmazali sami, napište na support@spiral.md do 7 dnů od jeho uzavření: později ho už nelze obnovit.",
+      "continue": "Pokračovat"
+    },
+    "account_locked": {
+      "description": "Tento účet byl uzamčen. Pokud nesouhlasíte, napište na support@spiral.md."
+    },
+    "error": {
+      "try_again": "Zkuste to znovu za minutu.",
+      "details": "Podrobnosti"
+    }
   }
 }

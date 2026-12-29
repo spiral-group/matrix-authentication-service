@@ -1,0 +1,24 @@
+{#
+Copyright 2026 the Spiral authors.
+Copyright 2024, 2025 New Vector Ltd.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+The account a consent page acts for: its name and @username (the Matrix ID
+without the server, as the app shows people), so a person sees which
+account they are about to give access to.
+-#}
+{% set initial -%}
+  {%- if matrix_user.display_name -%}
+    {{- matrix_user.display_name[0] | upper -}}
+  {%- else -%}
+    {{- matrix_user.mxid[1] | upper -}}
+  {%- endif -%}
+{%- endset %}
+<section class="account">
+  <div class="avatar" aria-hidden="true">{{ initial }}</div>
+  <div class="account-text">
+    <div class="account-name">{{ matrix_user.display_name or current_session.user.username }}</div>
+    <div class="account-id">@{{ current_session.user.username }}</div>
+  </div>
+</section>

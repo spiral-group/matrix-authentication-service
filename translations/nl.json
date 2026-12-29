@@ -30,6 +30,12 @@
     "unexpected": "Onverwachte fout"
   },
   "mas": {
+    "account": {
+      "locked": {
+        "heading": "Account geblokkeerd"
+      }
+    },
+    "back_to_homepage": "Terug naar de startpagina",
     "change_password": {
       "change": "Wachtwoord wijzigen",
       "confirm": "Bevestig wachtwoord",
@@ -50,6 +56,10 @@
     },
     "navbar": {
       "my_account": "Mijn account"
+    },
+    "not_found": {
+      "description": "De pagina die je zocht, bestaat niet of is verplaatst",
+      "heading": "Pagina niet gevonden"
     },
     "or_separator": "Of",
     "recovery": {
@@ -79,6 +89,26 @@
       "6_digit_code": "6-cijferige code",
       "description": "Voer de 6-cijferige code in die is verzonden naar: <em>%(email)s</em>",
       "headline": "Verifieer uw e-mailadres"
+    }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Bijna klaar",
+      "title": "Doorgaan als %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) krijgt toegang tot je account.",
+      "another_account": "Ander account"
+    },
+    "account_deleted": {
+      "heading": "Dit account is verwijderd",
+      "description": "Ga verder om in te loggen of een nieuw account aan te maken. Heb je dit account niet zelf verwijderd, schrijf dan binnen 7 dagen na de sluiting naar support@spiral.md: later kan het niet meer worden hersteld.",
+      "continue": "Doorgaan"
+    },
+    "account_locked": {
+      "description": "Dit account is geblokkeerd. Ben je het er niet mee eens, schrijf dan naar support@spiral.md."
+    },
+    "error": {
+      "try_again": "Probeer het over een minuut opnieuw.",
+      "details": "Details"
     }
   }
 }

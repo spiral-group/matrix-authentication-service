@@ -279,5 +279,25 @@
       "description": "Syötä 6-numeroinen koodi, joka lähetettiin osoitteeseen: <em>%(email)s</em>",
       "headline": "Vahvista sähköpostiosoitteesi"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Melkein valmista",
+      "title": "Jatketaanko nimellä %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) saa pääsyn tiliisi.",
+      "another_account": "Toinen tili"
+    },
+    "account_deleted": {
+      "heading": "Tämä tili on poistettu",
+      "description": "Jatka kirjautuaksesi sisään tai luodaksesi uuden tilin. Jos et poistanut tätä tiliä itse, kirjoita osoitteeseen support@spiral.md 7 päivän kuluessa sen sulkemisesta: myöhemmin sitä ei voi palauttaa.",
+      "continue": "Jatka"
+    },
+    "account_locked": {
+      "description": "Tämä tili on lukittu. Jos olet eri mieltä, kirjoita osoitteeseen support@spiral.md."
+    },
+    "error": {
+      "try_again": "Yritä uudelleen minuutin kuluttua.",
+      "details": "Tiedot"
+    }
   }
 }

@@ -273,5 +273,25 @@
       "description": "Gönderilen 6 haneli kodu girin: <em>%(email)s</em>",
       "headline": "E-postanızı doğrulayın"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Neredeyse bitti",
+      "title": "%(name)s olarak devam edilsin mi?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) hesabınıza erişim kazanacak.",
+      "another_account": "Başka bir hesap"
+    },
+    "account_deleted": {
+      "heading": "Bu hesap silindi",
+      "description": "Oturum açmak veya yeni bir hesap oluşturmak için devam edin. Bu hesabı kendiniz silmediyseniz kapatılmasından sonraki 7 gün içinde support@spiral.md adresine yazın: daha sonra geri getirilemez.",
+      "continue": "Devam et"
+    },
+    "account_locked": {
+      "description": "Bu hesap kilitlendi. Buna katılmıyorsanız support@spiral.md adresine yazın."
+    },
+    "error": {
+      "try_again": "Bir dakika sonra tekrar deneyin.",
+      "details": "Ayrıntılar"
+    }
   }
 }

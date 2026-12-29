@@ -21,6 +21,11 @@
     "unexpected": "Neočakávaná chyba"
   },
   "mas": {
+    "account": {
+      "locked": {
+        "heading": "Účet uzamknutý"
+      }
+    },
     "back_to_homepage": "Späť na domovskú stránku",
     "change_password": {
       "change": "Zmeniť heslo",
@@ -104,6 +109,26 @@
     "verify_email": {
       "description": "Zadajte 6-ciferný kód, ktorý bol odoslaný na: <em>%(email)s</em>",
       "headline": "Overte svoj e-mail"
+    }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Takmer hotovo",
+      "title": "Pokračovať ako %(name)s?",
+      "body": "Aplikácia <span>%(client_name)s</span> (<span>%(client_uri)s</span>) získa prístup k vášmu účtu.",
+      "another_account": "Iný účet"
+    },
+    "account_deleted": {
+      "heading": "Tento účet bol odstránený",
+      "description": "Pokračujte a prihláste sa, alebo si vytvorte nový účet. Ak ste tento účet neodstránili sami, napíšte na support@spiral.md do 7 dní od jeho zatvorenia: neskôr sa už nedá obnoviť.",
+      "continue": "Pokračovať"
+    },
+    "account_locked": {
+      "description": "Tento účet bol uzamknutý. Ak nesúhlasíte, napíšte na support@spiral.md."
+    },
+    "error": {
+      "try_again": "Skúste to znova o minútu.",
+      "details": "Podrobnosti"
     }
   }
 }

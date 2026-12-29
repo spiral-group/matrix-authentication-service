@@ -1,46 +1,44 @@
 {#
+Copyright 2026 the Spiral authors.
 Copyright 2024, 2025 New Vector Ltd.
 Copyright 2021-2024 The Matrix.org Foundation C.I.C.
 
 SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 Please see LICENSE files in the repository root for full details.
+
+Spiral (decision 378): the stock page's content in the app's look, with
+Spark. What MAS says of the error comes first; where it says nothing, the page
+says to try again. The technical text stays for support, folded away.
 -#}
 
 {# Sometimes we don't have the language set, so we default to english #}
 {% set lang = lang or "en" %}
 
-{% extends "base.html" %}
+{% extends "spiral/base.html" %}
 
 {% block title -%}
   {{ _("app.page_title", page=_("error.unexpected"), service=branding.service_name) }}
 {%- endblock title %}
 
 {% block content %}
-  <main class="flex flex-col gap-6">
-    <header class="page-heading">
-      <div class="icon invalid">
-        {{ icon.error_solid() }}
-      </div>
-
-      <div class="header">
-        <h1 class="title">{{ _("error.unexpected") }}</h1>
-        {% if code %}
-          <p class="text font-semibold font-mono">
-            {{ code }}
-          </p>
-        {% endif %}
-        {% if description %}
-          <p class="text">
-            {{ description }}
-          </p>
-        {% endif %}
-      </div>
-    </header>
-
-    {% if details %}
-      <hr />
-      {# caution: do not introduce whitespace between <pre> and <code> #}
-      <pre><code class="font-mono whitespace-pre-wrap break-all">{{ details }}</code></pre>
+  <div class="dead-end">
+    {% set spark = "offline" %}
+    {% include "spiral/dead_end_spark.html" %}
+    <h1>{{ _("error.unexpected") }}</h1>
+    {% if description %}
+      <p>{{ description }}</p>
+    {% else %}
+      <p>{{ _("spiral.error.try_again") }}</p>
     {% endif %}
-  </main>
+    {% if code %}
+      <p class="error-code">{{ code }}</p>
+    {% endif %}
+    {% if details %}
+      <details>
+        <summary>{{ _("spiral.error.details") }}</summary>
+        {# caution: do not introduce whitespace between <pre> and <code> #}
+        <pre dir="ltr"><code>{{ details }}</code></pre>
+      </details>
+    {% endif %}
+  </div>
 {% endblock %}

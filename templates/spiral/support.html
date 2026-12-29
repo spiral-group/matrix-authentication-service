@@ -1,0 +1,12 @@
+{#
+Copyright 2026 the Spiral authors.
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+One of our own sentences with support@spiral.md in it as a link (the pages
+of a locked and of a deleted account). The translations keep the address as
+plain words, so a sentence there reads as it was approved. Only the link is
+marked safe here; the sentence is as safe as the translator made it.
+-#}
+{% macro linked(text) -%}
+  {{- text | replace("support@spiral.md", '<a class="cpd-link" href="mailto:support@spiral.md">support@spiral.md</a>' | safe) -}}
+{%- endmacro %}

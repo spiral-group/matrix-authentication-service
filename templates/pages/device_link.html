@@ -1,63 +1,69 @@
 {#
+Copyright 2026 the Spiral authors.
 Copyright 2024, 2025 New Vector Ltd.
 Copyright 2023, 2024 The Matrix.org Foundation C.I.C.
 
 SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 Please see LICENSE files in the repository root for full details.
+
+Spiral (decision 378): the stock page in the app's look. The six code boxes
+became one field, which fits a 375 pt screen, and a wrong code reads as a
+sentence, not MAS's error kind. The field's name and length and the
+CSRF-protected POST are MAS's.
 -#}
 
-{% extends "base.html" %}
+{% extends "spiral/base.html" %}
 
 {% block title -%}
   {{ _("app.page_title", page=_("mas.page_titles.link_device"), service=branding.service_name) }}
 {%- endblock title %}
 
 {% block content %}
-  <header class="page-heading">
-    <div class="icon">
-      {{ icon.mobile() }}
-    </div>
-
-    <div class="header">
-      <h1 class="title">{{ _("mas.device_code_link.headline") }}</h1>
-      <p class="text">{{ _("mas.device_code_link.description") }}</p>
-    </div>
+  <header class="heading">
+    <h1>{{ _("mas.device_code_link.headline") }}</h1>
+    <p>{{ _("mas.device_code_link.description") }}</p>
   </header>
 
-  <section class="flex flex-col gap-5">
-    <form method="POST" class="cpd-form-root">
-      {% if form_state.errors is not empty %}
-        {% for error in form_state.errors %}
-          <div class="text-critical font-medium">
-            {{ errors.form_error_message(error=error) }}
-          </div>
-        {% endfor %}
-      {% endif %}
+  <form method="POST" class="cpd-form-root">
+    {# MAS 1.29: form-level errors (e.g. an expired or used code) as upstream shows them. #}
+    {% if form_state and form_state.errors is not empty %}
+      {% for error in form_state.errors %}
+        <div class="text-critical font-medium">{{ errors.form_error_message(error=error) }}</div>
+      {% endfor %}
+    {% endif %}
+    <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+    {% set code = form_state.fields.code if form_state and form_state.fields.code is defined else {"errors": [], "value": ""} %}
+    <div class="cpd-form-field">
+      <label class="cpd-form-label" for="device-code">{{ _("mas.device_code_link.verification_code") }}</label>
+      <input name="code" id="device-code"
+        {%- if code.value %} value="{{ code.value }}"{% endif %}
+        {%- if code.errors is not empty %} data-invalid aria-invalid="true" aria-describedby="device-code-error"{% endif %}
+        type="text"
+        class="input code"
+        minlength="0"
+        maxlength="6"
+        autocomplete="one-time-code"
+        autocapitalize="characters"
+        autocorrect="off"
+        spellcheck="false"
+        required>
+      {% for error in code.errors %}
+        {# MAS prints an unknown kind as is, so a wrong code read "invalid". #}
+        <p class="cpd-form-message cpd-form-error-message" id="device-code-error" data-error-kind="{{ error.kind }}">
+          {%- if error.kind == "invalid" -%}
+            {{ _("spiral.device_link.invalid_code") }}
+          {%- elif error.kind == "required" -%}
+            {{ _("mas.errors.field_required") }}
+          {%- else -%}
+            {{ error.kind }}
+          {%- endif -%}
+        </p>
+      {% endfor %}
+    </div>
 
-      <input type="hidden" name="csrf" value="{{ csrf_token }}" />
-      {% call(f) field.field(label=_("mas.device_code_link.verification_code"), name="code", class="mb-4 self-center", form_state=form_state) %}
-        <div class="cpd-mfa-container">
-          <input {{ field.attributes(f) }}
-            id="mfa-code-input"
-            type="text"
-            minlength="0"
-            maxlength="6"
-            autocapitalize="characters"
-            autocorrect="off"
-            autocomplete="off"
-            spellcheck="false"
-            class="cpd-mfa-control uppercase"
-            required>
-
-          {% for _ in range(6) %}
-          <div class="cpd-mfa-digit" aria-hidden="true"></div>
-          {% endfor %}
-        </div>
-      {% endcall %}
-
+    <div class="actions">
       {{ button.button(text=_("action.continue")) }}
-    </form>
-
-    {{ button.link_tertiary(text=_("action.cancel"), href="/") }}
-  </section>
+      {{ button.link_tertiary(text=_("action.cancel"), href="/") }}
+    </div>
+  </form>
 {% endblock content %}

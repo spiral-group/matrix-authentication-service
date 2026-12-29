@@ -34,6 +34,11 @@
     "unexpected": "Oväntat fel"
   },
   "mas": {
+    "account": {
+      "locked": {
+        "heading": "Konto låst"
+      }
+    },
     "back_to_homepage": "Gå tillbaka till startsidan",
     "change_password": {
       "change": "Ändra lösenord",
@@ -217,6 +222,26 @@
       "6_digit_code": "6-siffrig kod",
       "description": "Ange den 6-siffriga koden som skickas till: <em>%(email)s</em>",
       "headline": "Verifiera din e-postadress"
+    }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Nästan klart",
+      "title": "Fortsätta som %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) får åtkomst till ditt konto.",
+      "another_account": "Ett annat konto"
+    },
+    "account_deleted": {
+      "heading": "Det här kontot har raderats",
+      "description": "Fortsätt för att logga in eller skapa ett nytt konto. Om du inte själv raderade det här kontot, skriv till support@spiral.md inom 7 dagar efter att det stängdes: senare går det inte att återställa.",
+      "continue": "Fortsätt"
+    },
+    "account_locked": {
+      "description": "Det här kontot har låsts. Om du inte håller med, skriv till support@spiral.md."
+    },
+    "error": {
+      "try_again": "Försök igen om en minut.",
+      "details": "Detaljer"
     }
   }
 }

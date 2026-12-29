@@ -1,0 +1,457 @@
+{#
+Copyright 2026 the Spiral authors.
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+The Spiral pages' stylesheet, inline because MAS serves no assets of ours
+(no CSP on these routes; Caddy adds none to /auth). It follows
+identity-login/public/app.css: the values are the ones that file resolves
+from the compound-design-tokens fork and agent-brand-assets'
+tokens/colors.json, named after the tokens they come from. Change a colour
+there first, then here.
+
+It styles the class names MAS's own components print (cpd-button, cpd-link,
+cpd-form-*, legal-footer, the scope list), so the macros stay MAS's and only
+the look is ours.
+-#}
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;                 /* bg-canvas-default */
+    --surface: #ffffff;            /* bg-subtle-primary */
+    --field: #f2f2f7;              /* bg-subtle-secondary */
+    --field-strong: #e5e5ea;       /* gray-500 */
+    --hairline: #e5e5ea;           /* separator-primary */
+    --ink: #1c1c1e;                /* text-primary */
+    --muted: #6c6c70;              /* text-secondary */
+    --accent-ink: #2a61cf;         /* text-action-accent */
+    --accent-solid: #2e6be6;       /* blue-500-light, both themes */
+    --accent-solid-hover: #2a61cf; /* blue-700-light */
+    --on-accent: #ffffff;          /* text-on-solid-primary */
+    --critical: #b83a3a;           /* text-critical-primary */
+    --critical-solid: #d14545;     /* bg-critical-primary */
+    --critical-tint: #fff7f6;      /* bg-critical-subtle */
+    --success: #2d8659;            /* icon-success-primary */
+    --success-tint: #f1fbf6;       /* bg-success-subtle */
+    --monogram-top: #7e97b5;       /* monogram-top-light */
+    --monogram-bottom: #7580ba;    /* monogram-bottom-light */
+    --logo-edge: 0 0 0 0.5px rgb(0 0 0 / 12%), 0 1px 5px rgb(0 0 0 / 14%);
+    --r-field: 16px;
+    --r-pill: 9999px;
+    --gutter: clamp(1.25rem, 6vw, 1.5rem);
+    --focus-ring: 2px solid var(--accent-ink);
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --field: #2c2c2e;
+      --field-strong: #38383a;
+      --hairline: #38383a;
+      --ink: #ffffff;
+      --muted: #aeaeb2;
+      --accent-ink: #0a84ff;
+      --critical: #e06060;
+      /* identity-login: bg-critical-primary at 18 % over the canvas */
+      --critical-tint: color-mix(in srgb, #d14545 18%, #000000);
+      --success: #4db87e;
+      --success-tint: #001f0e;
+      --monogram-top: #575368;
+      --monogram-bottom: #312649;
+      --logo-edge: 0 0 0 0.5px rgb(255 255 255 / 16%);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+    overflow-wrap: break-word;
+  }
+
+  /* One column as tall as the viewport: the actions take the free space
+     above them, so they sit at the bottom of a short page. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: calc(420px + 2 * var(--gutter));
+    min-height: 100svh;
+    margin: auto;
+    padding:
+      max(1rem, env(safe-area-inset-top))
+      max(var(--gutter), env(safe-area-inset-right))
+      max(1rem, env(safe-area-inset-bottom))
+      max(var(--gutter), env(safe-area-inset-left));
+  }
+
+  .brand { display: flex; align-items: center; gap: .625rem; margin-bottom: 1.75rem; }
+  picture { display: block; flex: none; }
+  .brand-mark {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    box-shadow: var(--logo-edge);
+  }
+  .brand-name { font-size: 22px; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+
+  .heading { margin-bottom: 1.5rem; }
+  .heading h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -.022em;
+  }
+  /* MAS's policy heading is a sentence; it gets a smaller size. */
+  .heading h1 { overflow-wrap: anywhere; }
+  .heading h1.long { font-size: 26px; line-height: 1.15; }
+  .heading p { margin: .5rem 0 0; color: var(--muted); text-wrap: pretty; }
+  /* MAS marks the client and server names with <span> inside its strings. */
+  .heading p span { color: var(--ink); font-weight: 600; }
+  .heading p strong { color: var(--ink); font-weight: 600; }
+  .heading p em { font-style: normal; color: var(--ink); overflow-wrap: anywhere; }
+
+  /* A round mark above a heading on result pages (granted, denied, errors). */
+  .state-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    border-radius: var(--r-pill);
+    background: var(--field);
+    color: var(--muted);
+  }
+  .state-icon svg { width: 26px; height: 26px; }
+  .state-icon.success { background: var(--success-tint); color: var(--success); }
+  .state-icon.invalid { background: var(--critical-tint); color: var(--critical); }
+
+  /* Spark and its line (spiral/spark.html), as on identity-login. A page
+     that leads with it (consent) puts Spark and the question right above
+     the buttons instead of under an empty middle. */
+  .spark-says { display: flex; align-items: flex-start; gap: .75rem; margin: .75rem 0 1.25rem; }
+  .spark { display: block; flex: none; width: 84px; height: 84px; object-fit: contain; }
+  .bubble {
+    margin: 1rem 0 0;
+    min-width: 0;
+    padding: .625rem .875rem;
+    border-radius: 18px;
+    border-start-start-radius: 4px;
+    background: color-mix(in srgb, var(--accent-solid) 14%, var(--bg));
+    /* A shade darker than the link ink: the tinted bubble needs the margin. */
+    color: color-mix(in srgb, var(--accent-ink) 82%, var(--ink));
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .lead { margin-top: auto; }
+  .actions.actions-lead { margin-top: 0; padding-top: 1.5rem; }
+  .quiet-actions { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+  .actions .quiet-actions form { display: contents; }
+  .quiet-actions .cpd-button { width: auto; padding-inline: .875rem; }
+
+  /* The account the page acts for. */
+  .account {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    padding: .875rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--field);
+    border: 1px solid transparent;
+    border-radius: var(--r-field);
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(180deg, var(--monogram-top), var(--monogram-bottom));
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .account-text { min-width: 0; }
+  .account-name { font-weight: 600; overflow-wrap: anywhere; }
+  .account-id { color: var(--muted); font-size: .9375rem; overflow-wrap: anywhere; }
+
+  /* What a third-party client could do beyond reading and sending messages. */
+  .scopes { margin-bottom: 1rem; }
+  .scopes > p { margin: 0 0 .5rem; font-size: .9375rem; font-weight: 600; }
+  .scopes > p span { font-weight: 700; }
+  .scopes ul {
+    margin: 0;
+    padding: .25rem 1rem;
+    list-style: none;
+    background: var(--field);
+    border-radius: var(--r-field);
+  }
+  .scopes li { display: flex; align-items: center; gap: .75rem; padding: .625rem 0; }
+  .scopes li + li { border-top: 1px solid var(--hairline); }
+  .scopes li svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
+  .scopes li p { margin: 0; font-size: .9375rem; overflow-wrap: anywhere; }
+  .scopes li.dangerous, .scopes li.dangerous svg { color: var(--critical); }
+
+  /* The device-link warning. Its words are MAS's, unchanged. */
+  .note {
+    display: flex;
+    gap: .625rem;
+    padding: .875rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--critical-tint);
+    border: 1px solid transparent;
+    border-radius: var(--r-field);
+    font-size: .9375rem;
+    color: var(--ink);
+  }
+  .note svg { width: 22px; height: 22px; flex: none; color: var(--critical); }
+  .note p { margin: 0; }
+  .note .note-title { font-weight: 600; color: var(--critical); margin-bottom: .25rem; }
+
+  /* The device asking for access. */
+  .device {
+    padding: .875rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--field);
+    border: 1px solid transparent;
+    border-radius: var(--r-field);
+  }
+  .device-head { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+  .device-head > div { min-width: 0; overflow-wrap: anywhere; }
+  .device-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--muted);
+  }
+  .device-icon svg { width: 22px; height: 22px; }
+  .device-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: .75rem 1rem;
+    margin: .875rem 0 0;
+    padding-top: .875rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .device-meta div { min-width: 0; }
+  .device-meta dt { color: var(--muted); font-size: .8125rem; }
+  .device-meta dd { margin: .125rem 0 0; font-size: .9375rem; overflow-wrap: anywhere; }
+  .device-meta .code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+
+  /* Fields */
+  .cpd-form-root { display: flex; flex-direction: column; gap: .625rem; margin: 0; }
+  /* A page that is one form (the device link) keeps its buttons at the bottom. */
+  .card > .cpd-form-root { flex: 1; gap: 0; }
+  .cpd-form-field { display: flex; flex-direction: column; margin-bottom: .5rem; }
+  .cpd-form-label { font-size: .875rem; font-weight: 600; margin-bottom: .4rem; }
+  .input {
+    width: 100%;
+    min-height: 54px;
+    padding: .8rem .9rem;
+    appearance: none;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid transparent;
+    border-radius: var(--r-field);
+    touch-action: manipulation;
+  }
+  .input::placeholder { color: var(--muted); opacity: 1; }
+  .input:hover { background: var(--field-strong); }
+  .input:focus { background: var(--field); outline: var(--focus-ring); outline-offset: 1px; }
+  .input[data-invalid] { outline: 2px solid var(--critical); outline-offset: 1px; }
+  /* The device code: one field, wide letters, never wider than the column. */
+  .input.code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .cpd-form-message { margin: .4rem 0 0; font-size: .875rem; }
+  .cpd-form-error-message { color: var(--critical); }
+
+  /* The confirmation checkbox: the whole row is the target. */
+  .check {
+    display: flex;
+    gap: .625rem;
+    align-items: flex-start;
+    min-height: 44px;
+    margin: 0 0 .5rem;
+    padding: .25rem 0;
+    font-size: .9375rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .check input {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    margin: 0;
+    border: 1.5px solid var(--muted);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .check input:checked { background: var(--accent-solid); border-color: var(--accent-solid); }
+  .check input:checked::after {
+    content: "";
+    width: .6rem;
+    height: .32rem;
+    border: 2px solid var(--on-accent);
+    border-top: 0;
+    border-right: 0;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .check input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+  /* Buttons: MAS's macros print cpd-button with a data-kind. */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+  .actions form { display: flex; flex-direction: column; margin: 0; }
+  .cpd-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: .75rem 1.25rem;
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--accent-solid);
+    color: var(--on-accent);
+    transition: background-color .14s ease, transform .04s ease;
+    touch-action: manipulation;
+  }
+  .cpd-button:hover { background: var(--accent-solid-hover); }
+  .cpd-button:active { transform: scale(.985); }
+  .cpd-button:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+  .cpd-button[data-kind="secondary"] { background: var(--field); color: var(--ink); }
+  .cpd-button[data-kind="secondary"]:hover { background: var(--field-strong); }
+  .cpd-button[data-kind="tertiary"] {
+    min-height: 44px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .cpd-button[data-kind="tertiary"]:hover { color: var(--ink); }
+  .cpd-button.destructive { background: var(--field); color: var(--critical); }
+  .cpd-button.destructive:hover { background: var(--field-strong); }
+  .cpd-link {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    color: var(--accent-ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .cpd-link[data-kind="critical"] { color: var(--critical); }
+  .cpd-link:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+
+  .signed-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    color: var(--muted);
+    font-size: .9375rem;
+  }
+  .signed-in p { margin: 0; }
+  .signed-in span { color: var(--ink); }
+
+  /* A page that leads nowhere (404, an error): what happened, in the middle,
+     under a Spark who shows why. The same rules as `.dead-end` in
+     identity-login/public/app.css. */
+  .dead-end {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    margin: auto 0;
+    text-align: center;
+  }
+  .dead-end img { width: 148px; height: 148px; margin-bottom: .5rem; object-fit: contain; }
+  .dead-end h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.022em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .dead-end p { max-width: 20rem; margin: .625rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+  .dead-end + .actions { margin-top: 0; }
+  @media (max-height: 440px) {
+    .dead-end img { width: 96px; height: 96px; }
+  }
+  /* What support may ask for: the code, and the technical text folded away. */
+  .dead-end .error-code { font: .8125rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; }
+  .dead-end details { width: 100%; margin-top: .25rem; color: var(--muted); font-size: .8125rem; }
+  .dead-end summary { display: inline-block; min-height: 44px; padding: .75rem; cursor: pointer; text-decoration: underline; }
+  .dead-end summary:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+  .dead-end pre {
+    margin: 0;
+    padding: .875rem 1rem;
+    background: var(--field);
+    border-radius: var(--r-field);
+    font: .8125rem/1.45 ui-monospace, "SF Mono", Menlo, monospace;
+    text-align: start;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-footer { margin-top: 1rem; text-align: center; font-size: .8125rem; color: var(--muted); }
+  .legal-footer nav { display: flex; justify-content: center; gap: .5rem; }
+  .legal-footer a { color: var(--muted); }
+  .legal-footer .imprint { margin: .5rem 0 0; }
+
+  @media (min-width: 40rem) {
+    .card { min-height: min(100svh, 52rem); }
+  }
+  @media (prefers-contrast: more) {
+    .input, .account, .device, .note, .scopes ul,
+    .cpd-button[data-kind="secondary"], .cpd-button.destructive { border-color: var(--muted); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .001ms !important; }
+  }
+</style>

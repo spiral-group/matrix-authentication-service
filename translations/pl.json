@@ -279,5 +279,25 @@
       "description": "Wprowadź 6-cyfrowy kod wysłany na adres:<em>%(email)s</em>",
       "headline": "Zweryfikuj swój adres e-mail"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Prawie gotowe",
+      "title": "Kontynuować jako %(name)s?",
+      "body": "Aplikacja <span>%(client_name)s</span> (<span>%(client_uri)s</span>) uzyska dostęp do Twojego konta.",
+      "another_account": "Inne konto"
+    },
+    "account_deleted": {
+      "heading": "To konto zostało usunięte",
+      "description": "Kontynuuj, aby się zalogować lub utworzyć nowe konto. Jeśli to konto nie zostało usunięte przez ciebie, napisz na support@spiral.md w ciągu 7 dni od jego zamknięcia: później nie da się go przywrócić.",
+      "continue": "Kontynuuj"
+    },
+    "account_locked": {
+      "description": "To konto zostało zablokowane. Jeśli się z tym nie zgadzasz, napisz na support@spiral.md."
+    },
+    "error": {
+      "try_again": "Spróbuj ponownie za minutę.",
+      "details": "Szczegóły"
+    }
   }
 }

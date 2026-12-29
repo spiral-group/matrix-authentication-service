@@ -872,5 +872,56 @@
         "context": "pages/register/steps/verify_email.html:12:30-60, pages/register/steps/verify_email.html:21:27-57"
       }
     }
+  },
+  "spiral": {
+    "device_link": {
+      "invalid_code": "This code doesn't match. Check the code on your other device and try again.",
+      "@invalid_code": {
+        "context": "pages/device_link.html",
+        "description": "Spiral: under the code field on the device link page when the code is wrong or expired."
+      }
+    },
+    "consent": {
+      "bubble": "Almost there",
+      "title": "Continue as %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) will get access to your account.",
+      "another_account": "Another account"
+    },
+    "account_deleted": {
+      "heading": "This account was deleted",
+      "@heading": {
+        "context": "pages/account/deactivated.html",
+        "description": "Spiral: heading of the page MAS shows for an account that was deleted, e.g. right after a person deleted it in the app and taps Create account."
+      },
+      "description": "Continue to sign in or create a new account. If you didn't delete it yourself, write to support@spiral.md within 7 days of its closing: later it can't be brought back.",
+      "@description": {
+        "context": "pages/account/deactivated.html",
+        "description": "Spiral: under the heading. It names no account, so the next person on a shared device learns nothing of the deleted one. A normal step, not an error: the button signs out and continues to sign in or sign-up. The second sentence (operator, 2026-12-23) is for a person whose account we closed: 7 days to appeal, as in the Terms, § 6. The page makes support@spiral.md a link; keep it as it is."
+      },
+      "continue": "Continue",
+      "@continue": {
+        "context": "pages/account/deactivated.html",
+        "description": "Spiral: the page's one button; signs the ended session out and continues where the person was going."
+      }
+    },
+    "account_locked": {
+      "description": "This account has been locked. If you disagree, write to support@spiral.md.",
+      "@description": {
+        "context": "pages/account/locked.html",
+        "description": "Spiral: under the heading, how to disagree (operator, 2026-12-23). It names no account, so the next person on a shared device doesn't read it. The page makes support@spiral.md a link; keep it as it is."
+      }
+    },
+    "error": {
+      "try_again": "Try again in a minute.",
+      "@try_again": {
+        "context": "pages/error.html",
+        "description": "Spiral: under the heading of the error page, where MAS has no words of its own for the error."
+      },
+      "details": "Details",
+      "@details": {
+        "context": "pages/error.html",
+        "description": "Spiral: opens the technical text of an error, folded away for support."
+      }
+    }
   }
 }

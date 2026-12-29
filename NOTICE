@@ -1,0 +1,38 @@
+Matrix Authentication Service, Spiral's fork
+Copyright 2026 the Spiral authors.
+
+"The Spiral authors" is Andrii Panasiuk, the individual developer who
+publishes Spiral and holds the copyright in Spiral's changes. Spiral is the
+product's name, not a company.
+
+Source requests: support@spiral.md
+
+This branch is a modified version of Matrix Authentication Service
+(https://github.com/element-hq/matrix-authentication-service), Copyright
+Element Creations Ltd., New Vector Ltd., The Matrix.org Foundation C.I.C.
+and their contributors. Element offers it under the GNU Affero General
+Public License v3.0 only or under a commercial licence of its own; Spiral
+takes it, and passes it on, under the GNU Affero General Public License
+v3.0 only (LICENSE). LICENSE-COMMERCIAL, and LicenseRef-Element-Commercial
+in a file's header, are Element's offer for Element's own code and give no
+rights in Spiral's.
+
+The Spiral authors modified it in November and December 2026, on top of the
+upstream tag v1.31.1; `git diff v1.31.1` shows every change:
+
+- ten pages in templates/pages/: 404.html, error.html, consent.html,
+  device_consent.html, device_link.html, policy_violation.html,
+  account/deactivated.html, account/locked.html, account/logged_out.html
+  and upstream_oauth2/link_mismatch.html, each with Spiral's line in its
+  header;
+- templates/spiral/, new: the pages' layout, style, logo and pictures.
+  base.html and account.html are made from Element's templates; the others
+  are Spiral's own, under AGPL-3.0-or-later, as their headers say;
+- translations/: Spiral's sentences (the keys under "spiral") in all 20
+  files, words Element's files lacked in nl, pt-BR, ru, sk and sv, and
+  other words for three sentences in ru and one in uk;
+- README.md: Spiral's block at the top; and this file.
+
+The service itself is unchanged. Spiral runs it as Element's official image
+of the same version, with these two folders, templates/ and translations/,
+mounted.

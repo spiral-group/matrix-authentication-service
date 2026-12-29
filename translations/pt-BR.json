@@ -18,6 +18,11 @@
     "unexpected": "Erro inesperado"
   },
   "mas": {
+    "account": {
+      "locked": {
+        "heading": "Conta bloqueada"
+      }
+    },
     "back_to_homepage": "Voltar à página inicial",
     "change_password": {
       "change": "Alterar a senha",
@@ -91,6 +96,26 @@
     "verify_email": {
       "description": "Digite o código de 6 dígitos enviado para <em>%(email)s</em>",
       "headline": "Verifique seu e-mail"
+    }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Quase pronto",
+      "title": "Continuar como %(name)s?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) terá acesso à sua conta.",
+      "another_account": "Outra conta"
+    },
+    "account_deleted": {
+      "heading": "Esta conta foi excluída",
+      "description": "Continue para entrar ou criar uma nova conta. Se não foi você que excluiu esta conta, escreva para support@spiral.md em até 7 dias após o encerramento: depois disso não será possível recuperá-la.",
+      "continue": "Continuar"
+    },
+    "account_locked": {
+      "description": "Esta conta foi bloqueada. Se você não concordar, escreva para support@spiral.md."
+    },
+    "error": {
+      "try_again": "Tente de novo em um minuto.",
+      "details": "Detalhes"
     }
   }
 }

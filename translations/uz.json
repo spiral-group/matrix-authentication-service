@@ -269,5 +269,25 @@
       "description": "Yuborilgan 6 xonali kodni kiriting: <em>%(email)s</em>",
       "headline": "Elektron pochtangizni tasdiqlang"
     }
+  },
+  "spiral": {
+    "consent": {
+      "bubble": "Deyarli tayyor",
+      "title": "%(name)s sifatida davom etilsinmi?",
+      "body": "<span>%(client_name)s</span> (<span>%(client_uri)s</span>) hisobingizga kirish huquqini oladi.",
+      "another_account": "Boshqa hisob"
+    },
+    "account_deleted": {
+      "heading": "Bu hisob oʻchirildi",
+      "description": "Kirish yoki yangi hisob yaratish uchun davom eting. Agar bu hisobni oʻzingiz oʻchirmagan boʻlsangiz, u yopilgandan keyin 7 kun ichida support@spiral.md manziliga yozing: keyinroq uni tiklab boʻlmaydi.",
+      "continue": "Davom etish"
+    },
+    "account_locked": {
+      "description": "Ushbu hisob qulflangan. Agar rozi boʻlmasangiz, support@spiral.md manziliga yozing."
+    },
+    "error": {
+      "try_again": "Bir daqiqadan soʻng qayta urinib koʻring.",
+      "details": "Tafsilotlar"
+    }
   }
 }
